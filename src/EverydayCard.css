@@ -1,0 +1,188 @@
+#everyday {
+  height: 275svh;
+  background: white;
+  color: var(--ink);
+}
+
+.everyday-stage {
+  overflow: clip;
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 4svh, 44px);
+  padding-inline: var(--gutter);
+  text-align: center;
+}
+
+.wallet {
+  position: relative;
+  width: min(39vw, 26svh, 264px);
+  aspect-ratio: 420 / 632;
+  flex: none;
+  margin-block: min(13.5vw, 9svh, 90px);
+
+  /* Frame the wallet in the original square photograph. */
+  .wallet-photo {
+    position: absolute;
+    width: 272.381%;
+    left: -86.19%;
+    top: -54.43%;
+    clip-path: inset(30% 31.5% 14.5%);
+  }
+
+  .wallet-front {
+    clip-path: polygon(31.5% 37.2%, 34.3% 37%, 36.5% 34.9%, 38% 34.65%,
+      62% 34.65%, 63.5% 34.9%, 65.7% 37%, 68.5% 37.2%, 68.5% 85.5%, 31.5% 85.5%);
+  }
+}
+
+.wallet-device {
+  position: absolute;
+  inset: 0;
+}
+
+.wallet-phone {
+  position: absolute;
+  width: 106%;
+  left: -3%;
+  top: -22.2%;
+
+  img { display: block; width: 100%; }
+
+  /* Cover the three passes below the payment stack inside the screen. */
+  .apple &::after {
+    content: '';
+    position: absolute;
+    inset: 60% 7% 1.6%;
+    border-radius: 0 0 12% 12%;
+    background: black;
+  }
+}
+
+.google .wallet-phone {
+  container-type: inline-size;
+  aspect-ratio: 1040 / 2132;
+  border-radius: 15% / 7.32%;
+  background: linear-gradient(110deg, #aaa, #343434 18%, #888 65%, #292929);
+  box-shadow: inset 0 0 0 1px #555;
+}
+
+.android-screen {
+  position: absolute;
+  inset: 1.55% 3.2%;
+  border-radius: 13cqw;
+  background: #191a1e;
+  color: #f1f2f5;
+  box-shadow: 0 0 0 2.3cqw #050506;
+  font: 500 5cqw/1.2 Arial, sans-serif;
+  letter-spacing: -.02em;
+
+  &::before, &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    translate: -50%;
+    border-radius: 99px;
+  }
+  &::before { top: 2%; width: 5%; aspect-ratio: 1; background: #030305; }
+  &::after { bottom: 1.6%; width: 34%; height: .85%; background: #eee; }
+}
+
+.android-status, .google-wallet-title, .tap-hint {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+}
+
+.android-status {
+  justify-content: space-between;
+  padding: 3.8cqw 8cqw 0;
+  svg { width: 17cqw; }
+}
+
+.google-wallet-title {
+  margin: 9cqw 6cqw 0;
+  font-size: 8cqw;
+  letter-spacing: -.045em;
+}
+
+.wallet-mark {
+  position: relative;
+  width: 12cqw;
+  height: 10cqw;
+  background: #4285f4;
+  border-radius: 2cqw;
+  overflow: hidden;
+  i { position: absolute; inset: 25% 0 0; background: #ea4335; }
+  i:nth-child(2) { top: 46%; background: #fbbc04; }
+  i:last-child { top: 48%; background: #34a853; border-radius: 0 0 0 7cqw; }
+}
+
+.tap-hint {
+  position: absolute;
+  top: 22%;
+  width: 100%;
+  justify-content: center;
+  color: #ccd0d8;
+  svg { width: 7cqw; }
+}
+
+.wallet-add {
+  position: absolute;
+  bottom: 8%;
+  right: 5%;
+  background: #c2e7ff;
+  color: #08283b;
+  padding: 5cqw 6cqw;
+  border-radius: 10cqw;
+}
+
+.wallet-slot {
+  position: absolute;
+  inset: 3% 8% 0;
+}
+
+.wallet-card {
+  position: absolute;
+  width: 100%;
+  aspect-ratio: 53.98 / 85.6;
+  background: #141414;
+  border-radius: 5.9% / 3.74%;
+  box-shadow: 0 2px 8px #0002;
+
+  .payment-card {
+    width: 158.58%;
+    transform-origin: top left;
+    transform: translateX(63.06%) rotate(90deg);
+  }
+}
+
+#everyday-title {
+  margin: 0;
+  font: 400 clamp(36px, 5vw, 64px)/1.04 var(--display);
+  letter-spacing: -.06em;
+}
+
+.everyday-copy {
+  display: grid;
+  text-wrap: balance;
+  p { grid-area: 1 / 1; }
+  color: #706a63;
+  font-size: clamp(16px, 2vw, 18px);
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: reduce), (max-height: 480px) {
+  #everyday { height: auto; }
+  .everyday-stage { height: auto; padding-block: 48px; }
+  .wallet-photo { display: none; }
+  .wallet-device.apple { transform: translateX(-62%) !important; }
+  .wallet-device.google { transform: translateX(62%) !important; opacity: 1 !important; }
+  .wallet-phone, .everyday-copy p { opacity: 1 !important; transform: none !important; }
+  .wallet-card { transform: translateY(-3.3%) rotate(-90deg) scale(.656) !important; }
+  .everyday-copy p { grid-area: auto; }
+}

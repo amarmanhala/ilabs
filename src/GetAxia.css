@@ -1,0 +1,56 @@
+.premium:has(.get-axia) {
+  background: linear-gradient(#080b09, #101712 165px);
+  .site-header:not([data-light])::before { background: #080b0940; }
+  .footer-downloads { scroll-margin-top: 140px; }
+}
+
+.get-axia {
+  overflow: clip;
+  text-align: center;
+  padding: clamp(40px, 6svh, 80px) var(--gutter) 0;
+
+  h1 {
+    font: 400 clamp(36px, 5vw, 64px)/1.02 var(--display);
+    letter-spacing: -.065em;
+  }
+
+  > p {
+    max-width: 465px;
+    margin: clamp(24px, 4svh, 36px) auto clamp(32px, 7svh, 48px);
+    color: var(--muted);
+    font-size: clamp(16px, 2vw, 18px);
+    line-height: 1.45;
+    letter-spacing: -.03em;
+  }
+
+  > .cta { min-width: 188px; border: 0; font: inherit; font-weight: 550; cursor: pointer; }
+}
+
+.axia-fan {
+  position: relative;
+  width: min(92vw, 760px);
+  aspect-ratio: 2 / 1;
+  margin: clamp(48px, 9svh, 100px) auto 0;
+  isolation: isolate;
+
+  .payment-card {
+    position: absolute;
+    width: 60%;
+    border-radius: 3.74% / 5.93%;
+    box-shadow: -2px 2px 1px #9f9e97, -4px 5px 2px #232424, -12px 18px 42px #0006;
+    transform: perspective(1200px) rotateX(14deg) rotateZ(var(--angle));
+  }
+  .payment-card:first-child { left: 1%; top: 23%; --angle: -13deg; }
+  .payment-card:nth-child(2) { left: 20%; top: 14%; --angle: -4deg; }
+  .payment-card:last-child { left: 39%; top: 4%; --angle: 5deg; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .axia-fan .payment-card { animation: fan-in .75s cubic-bezier(.2,.8,.2,1) backwards; }
+  .axia-fan .payment-card:nth-child(2) { animation-delay: .08s; }
+  .axia-fan .payment-card:last-child { animation-delay: .16s; }
+}
+
+@keyframes fan-in {
+  from { opacity: 0; translate: 0 24%; rotate: calc(-1 * var(--angle)); }
+}

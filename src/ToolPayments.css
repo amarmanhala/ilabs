@@ -1,0 +1,60 @@
+.tool-payments {
+  padding: calc(56px + var(--section-gap)) var(--gutter) clamp(100px, 12vw, 180px);
+  text-align: center;
+  color: var(--ink);
+  background: linear-gradient(white, #fdfbf8 24%);
+  scroll-margin-top: 100px;
+
+  ul {
+    display: flex;
+    justify-content: center;
+    padding: 0;
+    margin: 0 auto clamp(88px, 8vw, 112px);
+    list-style: none;
+  }
+
+  button {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: clamp(62px, 19vw, 76px);
+    height: 56px;
+    background: none;
+    border: 0;
+    border-radius: 32px;
+    padding: 0;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  img {
+    width: clamp(40px, 12vw, 48px);
+    border: 1px solid #241e2012;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  span {
+    position: absolute;
+    top: calc(100% + 28px);
+    font: 550 16px/1.3 'DM Sans Variable', sans-serif;
+    letter-spacing: -.035em;
+    pointer-events: none;
+  }
+
+  h2 {
+    margin: 0 0 24px;
+    font: 400 clamp(36px, 5vw, 64px)/1.04 var(--display);
+    letter-spacing: -.06em;
+  }
+
+  p {
+    margin: auto;
+    max-width: 470px;
+    color: #706a63;
+    font-size: clamp(16px, 2vw, 18px);
+    line-height: 1.45;
+    letter-spacing: -.03em;
+    text-wrap: balance;
+  }
+}

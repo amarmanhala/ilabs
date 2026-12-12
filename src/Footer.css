@@ -1,0 +1,115 @@
+.site-footer {
+  --muted: #514c4a;
+  background: #fdfbf8;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -.03em;
+}
+
+.footer-terms {
+  padding: clamp(40px, 5.5vw, 80px) var(--gutter);
+  background: white;
+  text-align: center;
+  text-wrap: balance;
+  color: #615d58;
+
+  a { text-decoration: underline; text-underline-offset: 2px; }
+}
+
+.footer-layout {
+  display: grid;
+  grid-template-columns: 23.44% 1fr;
+  row-gap: 44px;
+  width: min(88.9%, 1280px);
+  margin: auto;
+  padding: clamp(40px, 5vw, 72px) 0 40px;
+}
+
+.footer-downloads {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 16px;
+}
+
+.footer-qr {
+  margin-bottom: 24px;
+  border-radius: 6px;
+  overflow: hidden;
+  svg { display: block; }
+}
+
+.store-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 15px;
+  height: 39px;
+  border-radius: 99px;
+  background: #f1efec;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1;
+
+  svg { width: 20px; height: 22px; }
+  small { display: block; font-size: 8px; font-weight: 550; letter-spacing: .015em; }
+  &:hover { background: #e9e5e0; }
+}
+
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 32px 24px;
+
+  h3 { margin: 0 0 10px; font: inherit; font-weight: 550; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  a {
+    display: block;
+    width: fit-content;
+    padding-block: 10px;
+    color: var(--muted);
+  }
+  a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+}
+
+.footer-bottom, .footer-socials {
+  display: flex;
+  align-items: center;
+}
+
+.footer-bottom {
+  grid-column: 2;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-socials {
+  gap: 6px;
+  margin-right: -12px;
+
+  a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+    border-radius: 50%;
+  }
+  a:hover { background: #f1efec; }
+}
+
+@media (max-width: 1100px) {
+  .footer-layout { grid-template-columns: minmax(180px, 26%) 1fr; }
+  .footer-links { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 760px) {
+  .footer-layout { grid-template-columns: 1fr; row-gap: 32px; }
+  .footer-downloads { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; }
+  .footer-qr { grid-column: 1 / -1; justify-self: center; margin: 0 0 4px; }
+  .footer-links { grid-template-columns: repeat(2, 1fr); }
+  .footer-bottom { grid-column: 1; }
+  .footer-socials { gap: 0; }
+}

@@ -1,0 +1,159 @@
+#toronto {
+  background: #fdfbf8;
+  color: var(--ink);
+  padding: var(--section-gap) var(--gutter) clamp(80px, 10vw, 148px);
+  scroll-margin-top: 80px;
+}
+
+.picks-layout {
+  display: grid;
+  max-width: 1280px;
+  margin: auto;
+  grid-template-columns: 1fr 61.25%;
+  gap: clamp(24px, 3vw, 40px) 4%;
+}
+
+.picks-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  h2 {
+    margin: 0 0 24px;
+    font: 400 clamp(40px, 5vw, 64px)/1.04 var(--display);
+    letter-spacing: -.06em;
+  }
+
+  p {
+    max-width: 375px;
+    margin-bottom: 32px;
+    color: #706a63;
+    font-size: clamp(17px, 1.5vw, 20px);
+    line-height: 1.4;
+  }
+
+  span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border-radius: 30px;
+    background: #eae7e3;
+    margin-top: auto;
+    font-weight: 550;
+  }
+}
+
+.picks-feature {
+  position: relative;
+  margin: 0;
+  min-height: 320px;
+  padding-top: 65%;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #594435;
+  color: white;
+
+  img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: scale(1.035);
+    transition: opacity .42s, transform .7s ease-out;
+  }
+
+  img[data-active="true"] { opacity: 1; transform: none; }
+
+  figcaption {
+    position: absolute;
+    inset: auto 0 0;
+    background: linear-gradient(transparent, #100b08e8);
+    padding: 84px clamp(18px, 2vw, 26px) 30px;
+  }
+
+  h3 { margin: 0 0 6px; font-size: 21px; font-weight: 550; }
+  p { max-width: 410px; line-height: 1.45; color: #f3eee9; letter-spacing: -.025em; }
+}
+
+.picks-list {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  li { position: relative; }
+  button {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 4px 14px;
+    width: 100%;
+    height: 100%;
+    padding: 17px 36px 17px 16px;
+    color: inherit;
+    font: inherit;
+    letter-spacing: -.035em;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 8px;
+    background: transparent;
+    border: 1px solid #241e201a;
+    transition: background .2s;
+  }
+
+  button:hover { background: #f7f5f2; }
+  button[aria-pressed="true"] { background: #efede9; border-color: transparent; }
+  strong { font-weight: 550; }
+  small { font-size: 14px; color: #68625c; }
+  span {
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #f7ce67;
+    font: bold 28px Georgia, serif;
+  }
+  li:nth-child(2) span { background: #202020; color: white; font-family: inherit; font-weight: 800; }
+  li:nth-child(3) span { background: #184435; color: #fff4d2; }
+  li:nth-child(4) span { background: #f4c9cf; color: #6b253c; font-style: italic; }
+  a {
+    position: absolute;
+    top: 7px;
+    right: 0;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 44px;
+    border-radius: 8px;
+  }
+  a:hover { background: #241e200c; }
+}
+
+@media (max-width: 1120px) {
+  .picks-list { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 760px) {
+  .picks-layout { grid-template-columns: 1fr; }
+  .picks-intro p { margin-bottom: 20px; }
+  .picks-list {
+    gap: 8px;
+    button { grid-template-columns: 1fr; padding: 12px; }
+    span { width: 36px; font-size: 22px; margin-bottom: 6px; }
+    a { width: 44px; }
+    strong { font-size: 15px; }
+    small { font-size: 13px; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .picks-feature img { transition: none; }
+}
