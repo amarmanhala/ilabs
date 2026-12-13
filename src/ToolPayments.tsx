@@ -56,7 +56,7 @@ export default function ToolPayments() {
         })}
       </ul>
       <h2 id="tools-title">One card for your<br /> favourite tools</h2>
-      <p>Use AXIA to pay for your AI subscriptions. Add your card once in each app for automatic renewals.</p>
+      <p>Earn rewards on eligible AI subscriptions when you pay with AXIA.</p>
     </section>
   )
 }

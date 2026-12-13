@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { scroll, springValue } from 'motion'
 import './CurrencySection.css'
 
-const flags = ['EUR', 'GBP', 'AED', 'BRL', 'MXN', 'COP', 'USD'] as const
-const currencies = ['USD', 'GBP', 'EUR', 'AED', 'BRL', 'COP', 'USDT', 'USDC', 'BTC', 'ETH']
+const flags = ['EUR', 'GBP', 'CAD', 'BRL', 'MXN', 'COP', 'USD'] as const
+const currencies = ['CAD', 'USD', 'GBP', 'EUR', 'BRL', 'COP', 'USDT', 'USDC', 'BTC', 'ETH']
 const star = 'M0 -7 1.6 -2.2 6.7 -2.2 2.6 .8 4.1 5.7 0 2.7 -4.1 5.7 -2.6 .8 -6.7 -2.2 -1.6 -2.2Z'
 
 function Coin({ code }: { code: string }) {
@@ -30,11 +30,10 @@ function Coin({ code }: { code: string }) {
         <path d="M50 0V100M0 50H100" stroke={white} strokeWidth="25" />
         <path d="M50 0V100M0 50H100" stroke={red} strokeWidth="13" />
       </>
-      case 'AED': return <>
-        <path fill="#76b441" d="M0 0H100V34H0Z" />
-        <path fill={white} d="M0 34H100V67H0Z" />
-        <path d="M0 67H100V100H0Z" />
-        <path fill={red} d="M0 0H34V100H0Z" />
+      case 'CAD': return <>
+        <path fill={white} d="M0 0H100V100H0Z" />
+        <path fill="#d80621" d="M0 0H25V100H0ZM75 0H100V100H75Z" />
+        <path fill="#d80621" d="m50 24 5 11 5-3-2 15 8-7 2 5 7-1-3 9 3 2-16 12 2 5-10-2 1 9h-4l1-9-10 2 2-5-16-12 3-2-3-9 7 1 2-5 8 7-2-15 5 3Z" />
       </>
       case 'BRL': return <>
         <circle cx="50" cy="50" r="50" fill="#80b74e" />

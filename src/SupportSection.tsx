@@ -1,5 +1,8 @@
 import { motion, useInView, useReducedMotion } from 'motion/react'
 import { useRef } from 'react'
+import imessage from './assets/icons/imessage.webp'
+import whatsapp from './assets/icons/whatsapp.webp'
+import telegram from './assets/icons/telegram.webp'
 import './SupportSection.css'
 
 const easeOut = [0.22, 1, 0.36, 1] as const
@@ -24,6 +27,11 @@ export default function SupportSection() {
         <div className="support-copy">
           <h2 id="support-title">A faster way<br />to get help</h2>
           <p>Faster responses from real people, with your requests handled first.</p>
+          <ul className="support-channels" aria-label="Messaging apps">
+            <li><img src={imessage} alt="iMessage" width="44" height="44" loading="lazy" /></li>
+            <li><img src={whatsapp} alt="WhatsApp" width="44" height="44" loading="lazy" /></li>
+            <li><img src={telegram} alt="Telegram" width="44" height="44" loading="lazy" /></li>
+          </ul>
         </div>
 
         <div className="support-chat" aria-label="Example conversation with premium support">

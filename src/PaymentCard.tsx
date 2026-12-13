@@ -38,6 +38,7 @@ function createVisaMask() {
 }
 
 export default function PaymentCard({
+  label = 'AXIA Visa Signature black steel card with diagonal pinstripes and a silver chip',
   stripeSpacing = 1.25,
   stripeContrast = 0.65,
   baseColor = '#101010',
@@ -128,7 +129,7 @@ export default function PaymentCard({
   }, [stripeSpacing, stripeContrast, baseColor, highlightStrength])
 
   return (
-    <div ref={card} className="payment-card" role="img" aria-label="AXIA Visa Signature black steel card with diagonal pinstripes and a silver chip">
+    <div ref={card} className="payment-card" role="img" aria-label={label}>
       <div className="card-face">
       <canvas ref={canvas} />
       <svg viewBox="0 0 108 96" aria-hidden="true" stroke="#242c29" strokeWidth="1.4">

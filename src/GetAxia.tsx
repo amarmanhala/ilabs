@@ -6,7 +6,7 @@ import './GetAxia.css'
 export default function GetAxia() {
   const [applying, setApplying] = useState(false)
   return (
-    <main className="get-axia">
+    <main className="get-axia page-intro">
       <title>Get AXIA | Ideating Labs</title>
       <h1>Open an account<br />in minutes</h1>
       <p>Start with a free account. Choose the membership that fits your life.</p>

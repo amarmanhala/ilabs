@@ -1,0 +1,156 @@
+/* AXIA tokens and reusable styles for an existing design system website. */
+.axia-design {
+  --axia-cream: #faf6ef;
+  --axia-warm-white: #fdfbf8;
+  --axia-ink: #241e20;
+  --axia-forest: #0c1712;
+  --axia-sage: #bcd6bd;
+  --axia-soft-gray: #f2f2f2;
+  --axia-rewards: #887fff;
+  --axia-font-display: 'Marcellus', Georgia, serif;
+  --axia-font-body: 'DM Sans Variable', Arial, sans-serif;
+  --axia-gutter: clamp(1rem, 3vw, 2.5rem);
+  --axia-section-gap: clamp(24px, 4vw, 56px);
+  --axia-radius-pill: 99px;
+  --axia-radius-choice: 14px;
+  --axia-radius-card: 8px;
+  --axia-focus-offset: 4px;
+  --axia-duration-step: 300ms;
+  --axia-surface: var(--axia-warm-white);
+  --axia-text: var(--axia-ink);
+  --axia-muted: #494545;
+  --axia-action: var(--axia-ink);
+  --axia-action-text: #fff;
+  --axia-action-hover: #403b3b;
+  --axia-border: #241e2052;
+  --axia-focus: var(--axia-ink);
+  --axia-choice-fill: #241e2006;
+  --axia-choice-active: #241e2014;
+  --axia-placeholder: #68625c;
+  --axia-progress-fill: #184435;
+  font-family: var(--axia-font-body);
+}
+
+.axia-design[data-axia-surface="dark"],
+.axia-design [data-axia-surface="dark"] {
+  --axia-surface: var(--axia-forest);
+  --axia-text: var(--axia-cream);
+  --axia-muted: #cbc9c5;
+  --axia-action: var(--axia-cream);
+  --axia-action-text: var(--axia-ink);
+  --axia-action-hover: #e8e4de;
+  --axia-border: #ffffff52;
+  --axia-focus: var(--axia-sage);
+  --axia-choice-fill: #ffffff06;
+  --axia-choice-active: #ffffff14;
+  --axia-placeholder: #94a099;
+  --axia-progress-fill: var(--axia-sage);
+}
+
+.axia-design .axia-surface {
+  color: var(--axia-text);
+  background: var(--axia-surface);
+}
+
+.axia-design .axia-display {
+  margin: 0;
+  font: 400 clamp(36px, 5vw, 64px)/1.04 var(--axia-font-display);
+  letter-spacing: -.06em;
+  text-wrap: balance;
+}
+
+.axia-design .axia-body {
+  margin: 0;
+  font: 400 clamp(16px, 2vw, 18px)/1.45 var(--axia-font-body);
+  color: var(--axia-muted);
+  letter-spacing: -.03em;
+}
+
+.axia-design .axia-button {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: 180px;
+  min-height: 56px;
+  padding-inline: 26px;
+  border: 0;
+  border-radius: var(--axia-radius-pill);
+  background: var(--axia-action);
+  color: var(--axia-action-text);
+  font: 550 16px/1.2 var(--axia-font-body);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.axia-design .axia-button:hover:not(:disabled) { background: var(--axia-action-hover); }
+.axia-design .axia-button:disabled { opacity: .55; cursor: default; }
+.axia-design .axia-button[data-size="compact"] {
+  min-width: 105px;
+  min-height: 32px;
+  padding-inline: 14px;
+  font-size: 14px;
+}
+
+.axia-design :is(.axia-button, .axia-choice, .axia-field input):focus-visible {
+  outline: 2px solid var(--axia-focus);
+  outline-offset: var(--axia-focus-offset);
+}
+
+.axia-design .axia-field {
+  display: grid;
+  gap: 8px;
+  color: var(--axia-text);
+}
+
+.axia-design .axia-field input {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  padding-block: 12px;
+  border: 0;
+  border-bottom: 1px solid var(--axia-border);
+  color: inherit;
+  background: transparent;
+  font: 400 clamp(22px, 4vw, 32px)/1.2 var(--axia-font-body);
+}
+
+.axia-design .axia-field input::placeholder { color: var(--axia-placeholder); }
+.axia-design .axia-field input:focus { border-color: var(--axia-focus); }
+
+.axia-design .axia-choice {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 44px;
+  padding: 15px 18px;
+  border: 1px solid var(--axia-border);
+  border-radius: var(--axia-radius-choice);
+  color: var(--axia-text);
+  background: var(--axia-choice-fill);
+  text-align: start;
+  font: 400 18px/1.2 var(--axia-font-body);
+  cursor: pointer;
+}
+
+.axia-design .axia-choice:is(:hover, [aria-pressed="true"]) {
+  background: var(--axia-choice-active);
+  border-color: var(--axia-focus);
+}
+
+.axia-design .axia-progress {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 3px;
+  border: 0;
+  background: var(--axia-choice-active);
+}
+
+.axia-design .axia-progress::-webkit-progress-bar { background: transparent; }
+.axia-design .axia-progress::-webkit-progress-value { background: var(--axia-progress-fill); }
+.axia-design .axia-progress::-moz-progress-bar { background: var(--axia-progress-fill); }
+
+@media (max-width: 820px) {
+  .axia-design .axia-button[data-size="compact"] { min-height: 44px; }
+}

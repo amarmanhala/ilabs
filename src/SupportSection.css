@@ -36,6 +36,18 @@
   }
 }
 
+.support-channels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+
+  img { display: block; border-radius: 10px; }
+}
+
 .support-chat {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

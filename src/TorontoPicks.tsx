@@ -8,22 +8,22 @@ import './TorontoPicks.css'
 const places = [
   {
     name: 'Balzac’s', mark: 'B', category: 'Distillery District café',
-    photo: balzacs, url: 'https://balzacs.com/pages/distillery-district',
+    photo: balzacs,
     detail: 'Stop for a cappuccino in a former pump house on the cobblestone streets of the Distillery District.',
   },
   {
     name: 'Pilot Coffee', mark: 'P', category: 'Ossington café',
-    photo: pilot, url: 'https://pilotcoffeeroasters.com/pages/locations',
+    photo: pilot,
     detail: 'Try a single-origin espresso on Ossington, then take home a bag of beans from the roastery.',
   },
   {
     name: 'Summerhill Market', mark: 'S', category: 'Groceries',
-    photo: summerhill, url: 'https://www.summerhillmarket.com/',
+    photo: summerhill,
     detail: 'Pick up seasonal produce, a fresh loaf and one of the market’s signature chicken pot pies.',
   },
   {
     name: 'Wild North Flowers', mark: 'W', category: 'Florist',
-    photo: flowers, url: 'https://www.wildnorthflowers.com/',
+    photo: flowers,
     detail: 'Choose a hand-tied bouquet or let the studio put together an arrangement with the season’s blooms.',
   },
 ]
@@ -56,14 +56,13 @@ export default function TorontoPicks() {
           </figcaption>
         </figure>
         <ul className="picks-list">
-          {places.map(({ name, mark, category, url }, i) => (
+          {places.map(({ name, mark, category }, i) => (
             <li key={name}>
               <button type="button" aria-pressed={i === active} onClick={() => setActive(i)}>
                 <span aria-hidden="true">{mark}</span>
                 <strong>{name}</strong>
                 <small>{category}</small>
               </button>
-              <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${name} website (new tab)`}>↗</a>
             </li>
           ))}
         </ul>

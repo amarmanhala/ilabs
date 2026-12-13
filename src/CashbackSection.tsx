@@ -34,7 +34,7 @@ function RollingTotal({ cents }: { cents: number }) {
                   initial={{ y: '96%', rotateX: -55, opacity: 0 }}
                   animate={{ y: '0%', rotateX: 0, opacity: 1 }}
                   exit={{ y: '-96%', rotateX: 55, opacity: 0 }}
-                  transition={{ delay: .055 * place, duration: .62, ease: [.22, .75, .18, 1] }}>
+                  transition={{ delay: .04 * place, duration: .5, ease: [.22, .75, .18, 1] }}>
                   {character}
                 </motion.span>
               </AnimatePresence>
@@ -60,7 +60,7 @@ export default function CashbackSection() {
         const index = (current.index + 1) % purchases.length
         return { index, total: current.total + purchases[index].reward }
       })
-    }, 3200)
+    }, 2700)
     return () => clearInterval(timer)
   }, [visible, expanded, reduced])
 
@@ -86,11 +86,11 @@ export default function CashbackSection() {
                 opacity: expanded || depth === 0 ? 1 : depth < 3 ? .88 : 0,
               }}
               transition={reduced ? { duration: 0 } : {
-                type: 'spring', stiffness: 245, damping: 23, opacity: { duration: .22 },
+                type: 'spring', stiffness: 310, damping: 26, opacity: { duration: .18 },
               }}>
               <motion.span className="purchase-content" initial={false}
                 animate={{ opacity: expanded || depth === 0 ? 1 : 0 }}
-                transition={{ duration: reduced ? 0 : .22 }}>
+                transition={{ duration: reduced ? 0 : .18 }}>
                 <span className="merchant"><img src={icon} alt="" /></span>
                 <span>{name}<small>{city} · {depth ? depth * 8 + ' min ago' : 'Just now'}</small></span>
                 <span className="purchase-price">−{money(price)}<strong>+{money(reward)}</strong></span>

@@ -4,25 +4,19 @@ import { FaApple, FaInstagram, FaLinkedin, FaXTwitter } from 'react-icons/fa6'
 import './Footer.css'
 
 const groups = {
-  Memberships: { Compare: '/compare', Standard: '/standard', Premium: '/', Platinum: '/platinum' },
-  Personal: {
-    Explore: '/personal', 'Global Account': '/global-account', 'Stablecoin Card': '/stablecoin-card',
-    Travel: '/travel', Rewards: '/rewards', 'AED Account': '/aed-account',
-  },
-  Business: { Explore: '/business', 'Early Access': '/business#waitlist' },
-  Network: { Overview: '/network', Docs: '/docs/get-started/introduction/start-here', Explorer: 'https://plasmascan.to/' },
-  About: { Company: '/company', Blog: '/company/blog', Careers: 'https://jobs.ashbyhq.com/plasma' },
-  Resources: {
-    'Help Center': 'https://intercom.help/plasma-6c43763cd799/en', 'Learn Center': '/learn',
-    Fees: '/legal/fees', Availability: '/legal/availability', Legal: '/legal', 'Brand Kit': '/brand-kit',
-  },
+  Memberships: { Compare: '/pricing', Standard: '/pricing#compare-details', Premium: '/', Platinum: '/pricing#compare-details' },
+  Personal: { Explore: '/', 'Stablecoin Card': '/#everyday', Rewards: '/#cashback' },
+  Network: { Explorer: 'https://plasmascan.to/' },
+  About: { Company: '/company', Careers: '/company#careers' },
+  Resources: { 'Help Center': 'https://intercom.help/plasma-6c43763cd799/en', 'Membership Terms': '/membership-terms' },
 }
 
-function Downloads({ download }: { download: string }) {
+function Downloads() {
+  const getAxiaUrl = new URL('/get-axia', window.location.origin).href
   return (
     <div className="footer-downloads" id="download">
-      <a href={download} className="footer-qr" aria-label="Download AXIA">
-        <QRCodeSVG value={download} size={140} level="H" marginSize={3} title="Scan to download AXIA" />
+      <a href={getAxiaUrl} className="footer-qr" aria-label="Get started with AXIA">
+        <QRCodeSVG value={getAxiaUrl} size={140} level="H" marginSize={3} title="Scan to get started with AXIA" />
       </a>
       <a className="store-badge" href="https://apps.apple.com/us/app/plasma-one-stablecoin-card/id6759033493">
         <FaApple aria-hidden="true" />
@@ -41,15 +35,15 @@ function Downloads({ download }: { download: string }) {
   )
 }
 
-export default function Footer({ download, children }: { download: string, children: ReactNode }) {
+export default function Footer({ children }: { children: ReactNode }) {
   return (
     <footer className="site-footer">
       <p className="footer-terms">
-        Benefits and cashback are subject to <a href="https://plasma.org/membership-terms">terms and eligibility</a>.
+        Benefits and cashback are subject to <a href="/membership-terms">terms and eligibility</a>.
         Cashback rates are tiered. Fees may apply.
       </p>
       <div className="footer-layout">
-        <Downloads download={download} />
+        <Downloads />
         <nav className="footer-links" aria-label="Footer navigation">
           {Object.entries(groups).map(([heading, links]) => (
             <div key={heading}>
@@ -57,7 +51,7 @@ export default function Footer({ download, children }: { download: string, child
               <ul>
                 {Object.entries(links).map(([label, path]) => (
                   <li key={label}>
-                    <a href={path !== '/' && path.startsWith('/') ? 'https://plasma.org' + path : path}>{label}</a>
+                    <a href={path}>{label}</a>
                   </li>
                 ))}
               </ul>

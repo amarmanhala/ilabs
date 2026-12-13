@@ -59,7 +59,7 @@
 
 .footer-links {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 32px 24px;
 
   h3 { margin: 0 0 10px; font: inherit; font-weight: 550; }
