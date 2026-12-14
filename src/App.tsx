@@ -15,18 +15,20 @@ import GetAxia from './GetAxia'
 import MembershipTerms from './MembershipTerms'
 import Company from './Company'
 import Pricing from './Pricing'
+import HelpCenter from './HelpCenter'
 
 const isGetAxia = /^\/get-axia\/?$/.test(location.pathname)
 const isMembershipTerms = /^\/membership-terms\/?$/.test(location.pathname)
 const isCompany = /^\/company\/?$/.test(location.pathname)
 const isPricing = /^\/(pricing|compare)\/?$/.test(location.pathname)
+const isHelp = /^\/help(?:\/[^/]+)?\/?$/.test(location.pathname)
 const isLightPage = isMembershipTerms || isCompany || isPricing
-const isPersonal = !isLightPage && !isGetAxia
+const isPersonal = !isLightPage && !isGetAxia && !isHelp
 
 function AxiaBrand() {
   const metal = useId()
   return (
-    <a href={isGetAxia || isLightPage ? '/' : '#'} aria-label="AXIA by Ideating Labs, home" className="brand">
+    <a href={isPersonal ? '#' : '/'} aria-label="AXIA by Ideating Labs, home" className="brand">
       <svg viewBox="-3 -3 173 42" aria-hidden="true">
         <linearGradient id={metal} x2="12%" y2="100%">
           <stop stopColor="currentColor" />
@@ -133,7 +135,7 @@ function App() {
   return (
     <div className={isLightPage ? 'premium light-page' : 'premium'}>
       <Header />
-      {isPricing ? <Pricing /> : isCompany ? <Company /> : isMembershipTerms ? <MembershipTerms /> : isGetAxia ? <GetAxia /> : <main>
+      {isHelp ? <HelpCenter /> : isPricing ? <Pricing /> : isCompany ? <Company /> : isMembershipTerms ? <MembershipTerms /> : isGetAxia ? <GetAxia /> : <main>
         <section className="hero page-intro" data-card-stage aria-labelledby="premium-title">
           <h1 id="premium-title">Get rewarded for spending <span>at home and abroad</span></h1>
           <p className="intro">
